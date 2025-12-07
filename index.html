@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perayaan Ulang Tahun Digital</title>
+    <!-- Logo Favicon -->
+    <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+    
+    <!-- Font Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (Ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bg-music" loop>
+        <!-- Pastikan file 'laguulangtahun.mp3' ada di folder yang sama -->
+        <source src="laguulangtahun.mp3" type="audio/mpeg">
+        <source src="laguulangtahun.mpeg" type="audio/mpeg">
+        <!-- Fallback ke link online jika file lokal tidak ada -->
+        <source src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Life%20of%20Riley.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- TOMBOL MUSIK -->
+    <button id="music-toggle" class="music-btn">
+        <i class="fas fa-music"></i>
+    </button>
+
+    <!-- WRAPPER UNTUK POSISI TENGAH -->
+    <div class="content-wrapper">
+        <div class="container" id="capture-area">
+            
+            <!-- HALAMAN 1: WELCOME -->
+            <div id="welcome-screen" class="screen active">
+                <h1>Ada Kejutan Spesial Untukmu!</h1>
+                <p>Untuk memulai, tulis nama panggilan atau nama panjangmu di sini:</p>
+                <input type="text" id="name-input" placeholder="Ketik namamu...">
+                <button id="submit-name-btn">Mulai Petualangan ✨</button>
+            </div>
+
+            <!-- HALAMAN 1.5: KUIS SURVEI -->
+            <div id="quiz-screen" class="screen">
+                <h2>Apa Pilihanmu?</h2>
+                <div id="quiz-container">
+                    <!-- Pertanyaan dimuat oleh JS -->
+                </div>
+            </div>
+
+            <!-- HALAMAN 2: ARTI NAMA -->
+            <div id="name-meaning-screen" class="screen">
+                <!-- Konten dimuat oleh JS -->
+            </div>
+
+            <!-- HALAMAN 3: INPUT TANGGAL -->
+            <div id="facts-screen" class="screen">
+                <h2>Setiap Hari Itu Spesial!</h2>
+                <p>Boleh beritahu kami kapan hari spesialmu?</p>
+                <input type="date" id="birthdate-input">
+                <button id="submit-date-btn">Lihat Biografimu</button>
+            </div>
+            
+            <!-- HALAMAN 3.5: BIOGRAFI -->
+            <div id="facts-result-screen" class="screen">
+                <h2>Biografi Kelahiranmu</h2>
+                <div id="biography-content" class="story-box">
+                    <!-- Cerita dimuat oleh JS -->
+                </div>
+                <button id="to-hope-btn">Lanjutkan Kisahmu →</button>
+            </div>
+
+            <!-- HALAMAN 4: KADO -->
+            <div id="hope-gallery-screen" class="screen">
+                <h2>Ada Kado Spesial Untukmu!</h2>
+                <p>Klik untuk membuka 3 kado di bawah ini.</p>
+                <div id="gift-container">
+                    <!-- Kado dibuat oleh JS -->
+                </div>
+                <div id="hope-reveal-area"></div>
+                <button id="to-final-btn" class="hidden">Lihat Pesan Terakhir Untukmu 💌</button>
+            </div>
+
+            <!-- HALAMAN 5: FINAL -->
+            <div id="final-screen" class="screen">
+                <h1 id="final-greeting"></h1>
+                <p id="final-message"></p>
+                
+                <hr>
+                
+                <!-- GAMBAR MISTERIUS -->
+                <div class="mystery-reveal-container">
+                    
+                    <!-- Kotak 1: Ilmu Terpendam -->
+                    <div class="image-reveal-box">
+                        <h3>🔮 Ilmu Terpendammu</h3>
+                        
+                        <!-- Wadah Gambar (Awalnya disembunyikan/hidden) -->
+                        <div id="ilmu-wrapper" class="hidden">
+                            <img id="img-ilmu" src="" alt="Ilmu Terpendam" class="mystery-img">
+                            <p class="img-caption">Berdasarkan bulan kelahiranmu</p>
+                        </div>
+                        
+                        <!-- Tombol Pemicu -->
+                        <button id="btn-reveal-ilmu" class="gatcha-btn">Cek Ilmu</button>
+                    </div>
+
+                    <!-- Kotak 2: Khodam Pendamping -->
+                    <div class="image-reveal-box">
+                        <h3>👻 Khodam Pendamping</h3>
+                        
+                        <!-- Wadah Gambar (Awalnya disembunyikan/hidden) -->
+                        <div id="khodam-wrapper" class="hidden">
+                            <img id="img-khodam" src="" alt="Kekuatan Khodam" class="mystery-img">
+                            <p class="img-caption">Sosok yang melindungimu</p>
+                        </div>
+
+                        <!-- Tombol Pemicu -->
+                        <button id="btn-reveal-khodam" class="gatcha-btn">Cek Khodam</button>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <button id="download-btn" class="secondary-btn"><i class="fas fa-camera"></i> Simpan Kartu Ucapan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Dibuat oleh Rafi galih pranaya</p>
+    </footer>
+
+    <!-- LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <!-- SCRIPT UTAMA -->
+    <script src="script.js"></script>
+</body>
+</html>

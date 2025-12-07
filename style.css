@@ -1,0 +1,374 @@
+/* TEMA PASTEL CERIA */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+    color: #444;
+    
+    /* TATA LETAK UTAMA: CENTER */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    /* Gunakan 100dvh agar pas dengan layar HP */
+    min-height: 100vh; 
+    min-height: 100dvh; 
+    
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-align: center;
+    overflow-x: hidden; 
+}
+
+/* WRAPPER UTAMA */
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1; 
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.65);
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    max-width: 550px;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
+    
+    /* Center otomatis jika flexbox parent gagal */
+    margin: auto 0;
+    
+    transition: all 0.3s ease;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeZoom 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    width: 100%;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeZoom {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+h1 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.8em;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #444;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+p {
+    line-height: 1.6;
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+hr {
+    border: none;
+    border-top: 2px dashed rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+    width: 100%;
+}
+
+/* Input Styles */
+input[type="text"], input[type="date"] {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0 25px 0;
+    border-radius: 12px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #ff758c;
+}
+
+/* Button Styles */
+button {
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 5px;
+    box-shadow: 0 5px 15px rgba(255, 117, 140, 0.3);
+    width: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 117, 140, 0.4);
+}
+
+.secondary-btn {
+    background: linear-gradient(to right, #a6c1ee, #fbc2eb);
+    color: #444;
+    margin-top: 15px;
+    box-shadow: 0 5px 15px rgba(166, 193, 238, 0.4);
+}
+
+.gatcha-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 10px 20px; 
+    font-size: 0.9em;
+    margin-top: 10px; 
+    width: auto; 
+    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+}
+
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    color: #ff758c;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 0;
+    margin: 0;
+    font-size: 18px;
+    cursor: pointer;
+    width: 45px !important; 
+    transition: transform 0.3s;
+}
+.music-btn:hover { transform: scale(1.1); }
+.music-btn.playing {
+    animation: spin 3s linear infinite;
+    background: #ff758c;
+    color: white;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Quiz Options */
+#quiz-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quiz-option {
+    background-color: #ffffff;
+    color: #444;
+    padding: 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+    border: 2px solid transparent;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.95em;
+}
+
+.quiz-option:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    border-color: #ff758c;
+}
+
+.quiz-option.selected {
+    background-color: #a6c1ee !important;
+    color: white !important;
+    border-color: #8bafe8 !important;
+    transform: scale(0.98);
+}
+
+.story-box {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    text-align: left;
+    line-height: 1.7;
+    font-size: 0.95em;
+    color: #444;
+    max-height: 40vh;
+    overflow-y: auto; 
+}
+
+#gift-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 50px;
+    margin: 25px 0;
+}
+
+.gift-box {
+    cursor: pointer;
+    transition: transform 0.3s;
+    color: #ff758c;
+}
+.gift-box.opened { color: #fca3b3; cursor: default; }
+
+#hope-reveal-area { margin-top: 15px; width: 100%; }
+
+.revealed-hope {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    animation: popIn 0.5s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+@keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+/* --- GAYA GAMBAR MISTERIUS --- */
+.mystery-reveal-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap; 
+}
+
+.image-reveal-box {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    flex: 1;
+    min-width: 140px; 
+    max-width: 250px;
+    animation: fadeZoom 1s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 220px; 
+}
+
+.image-reveal-box h3 {
+    font-size: 0.95em;
+    color: #d6336c;
+    margin-bottom: 10px;
+}
+
+.mystery-img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #ffb6c1;
+    display: block;
+}
+
+.img-caption {
+    font-size: 0.75em;
+    color: #666;
+    margin-top: 8px;
+    margin-bottom: 0;
+    font-style: italic;
+}
+
+/* Animasi Gatcha */
+.gatcha-anim { animation: shakeBlur 0.1s infinite; }
+@keyframes shakeBlur {
+    0% { transform: translate(1px, 1px) rotate(0deg); filter: blur(2px); }
+    50% { transform: translate(-1px, -1px) rotate(0deg); filter: blur(4px); }
+    100% { transform: translate(1px, -1px) rotate(0deg); filter: blur(2px); }
+}
+
+.hidden { display: none !important; }
+
+/* --- FOOTER --- */
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    position: relative;
+    margin-top: 20px; 
+}
+footer p { font-size: 0.75em; color: rgba(0, 0, 0, 0.4); margin: 0; }
+
+/* --- MOBILE RESPONSIVE (DIPERBAIKI) --- */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 15px; 
+    }
+
+    .content-wrapper {
+        min-height: auto; 
+        padding: 10px 20px; 
+    }
+    
+    .container {
+        padding: 30px 25px;
+        margin: 0 auto;
+    }
+
+    /* Penyesuaian Agar Gambar di HP Lebih Rapi & Tengah */
+    .mystery-reveal-container {
+        flex-direction: column; /* Susun atas-bawah */
+        align-items: center;    /* Pastikan tengah */
+        gap: 20px;              /* Jarak antar kotak */
+    }
+    
+    .image-reveal-box {
+        width: 90%;       /* Jangan full 100% biar ada sisa kanan-kiri */
+        max-width: 300px; /* Batas lebar maksimal */
+        margin: 0 auto;   /* Center block */
+    }
+
+    h1 { font-size: 1.6em; }
+    h2 { font-size: 1.3em; }
+    
+    .music-btn {
+        top: 15px;
+        right: 15px;
+    }
+}
